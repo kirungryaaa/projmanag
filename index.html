@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d6d2bb">
+<title>Arena 2027. Симулятор конференции ИТМО</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="sign"><img alt="ИТМО" src="itmo.png"><span>Business Community</span></div><button id="reset">Сбросить</button></header>
+<main>
+<div class="mast"><h1>Arena 2027</h1><span>20 июня<br>Санкт-Петербург</span></div>
+<nav aria-label="Разделы симулятора"><button aria-pressed="true">Зал</button><button aria-pressed="false">Бюджет</button><button aria-pressed="false">Риски <span id="badge"></span></button></nav>
+<section id="venue">
+<div class="poster">
+<div class="hero"><div><span>Прогноз явки</span><strong id="guests"></strong></div><div class="side"><span id="gapname"></span><strong id="gap"></strong></div></div>
+<svg viewBox="0 0 360 194" id="hall" role="img" aria-label="Заполнение зала по прогнозу"></svg>
+<div class="key"><span>Занято</span><span>Свободно</span><span>Сверх лимита</span></div>
+</div>
+<div class="controls">
+<h2>Сколько мест понадобится?</h2>
+<div class="presets"><button id="plan">План 2027</button><button id="last">Явка как в 2026</button></div>
+<div id="ranges"></div>
+<p id="advice" aria-live="polite"></p>
+<button class="next" data-page="1">Собрать бюджет <span>↗</span></button>
+</div></section>
+<section hidden id="finance">
+<div class="poster">
+<span id="balanceLabel"></span><strong id="balance"></strong>
+<svg id="money" viewBox="0 0 340 104" role="img" aria-label="Сравнение расходов и финансирования">
+<text x="0" y="15">Расходы</text><text x="340" y="15" text-anchor="end" id="cost"></text>
+<rect x="0" y="25" height="14" width="340" fill="#d6d2bb" id="expense"></rect>
+<text x="0" y="69">Финансирование</text><text x="340" y="69" text-anchor="end" id="income"></text>
+<rect x="0" y="80" height="14" fill="#ff5c26" id="funds"></rect></svg>
+<p id="ratio"></p>
+<details><summary>Из чего складывается смета</summary><div id="items"></div></details>
+</div>
+<div class="controls"><h2>Хватит ли денег?</h2>
+<label for="scenario">Вариант сметы</label><select id="scenario"><option value="1">Пессимистичный</option><option value="2">Оптимистичный</option><option value="0">Базовый</option></select>
+<p id="scope"></p>
+<h3>Какие партнёры участвуют?</h3>
+<p>Отметьте договорённости для расчёта. ИТМО уже одобрил 250 000 ₽ на аренду.</p>
+<div id="partners"></div>
+<button class="next" data-page="2">Проверить риски <span>↗</span></button></div>
+</section>
+<section hidden id="risks">
+<div class="poster"><span>Сигналы в вашем сценарии</span><strong id="alerts"></strong><div id="summary"></div></div>
+<div class="controls"><h2>Что делать команде?</h2><p>Откройте риск, чтобы увидеть срок проверки, действия и ответственного.</p><div id="list"></div>
+<button class="next" data-page="0">Изменить параметры зала <span>↗</span></button></div>
+</section>
+<details class="about"><summary>Как устроен расчёт</summary>
+<p>Учебная модель по курсовой работе «Ребрендинг и реструктуризация ITMO Business Community». На Arena 2026 зарегистрировались 1 500 человек, пришли больше 900. Для сравнения берём округлённые 60 %. Цель 2027 года составляет минимум 1 500 участников при 4 000 регистраций.</p>
+<p>Умножаем регистрации на долю пришедших и округляем до человека. Места на схеме показаны пропорционально. Вместимость задаёте вы, площадка пока не выбрана. Схема условная.</p>
+<p>Сметы фиксированы для плана на 1 500 гостей. Другой масштаб потребует пересчёта статей. Партнёрские вклады в модели считаем по номиналу, включая товары и услуги. Они не всегда заменяют деньги на аренду. Вариант без внешней аренды исключает целевые средства ИТМО.</p>
+<p>Отметки партнёров и проверка рисков моделируют ваши решения. О фактическом заключении договоров они не говорят. Данные остаются на устройстве до перезагрузки.</p></details>
+</main><script src="data.js"></script><script src="app.js"></script></body></html>
