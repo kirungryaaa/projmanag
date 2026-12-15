@@ -11,7 +11,8 @@
 <header><div class="sign"><img alt="ИТМО" src="itmo.png"><span>Business Community</span></div><button id="reset">Сбросить</button></header>
 <main>
 <div class="mast"><h1>Arena 2027</h1><span>20 июня<br>Санкт-Петербург</span></div>
-<nav aria-label="Разделы симулятора"><button aria-pressed="true">Зал</button><button aria-pressed="false">Бюджет</button><button aria-pressed="false">Риски <span id="badge"></span></button></nav>
+<nav aria-label="Маршруты"><button id="route0" aria-pressed="true">Собрать Arena</button><button id="route1" aria-pressed="false">Как менялся клуб</button></nav>
+<div id="bar"><button id="toc" aria-label="Все разделы" aria-haspopup="dialog"><svg viewBox="0 0 20 18" aria-hidden="true"><path d="M0 3H20M0 9H20M0 15H20" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div id="rail" aria-label="Разделы"></div></div><dialog id="contents" aria-label="Все разделы"><button id="tocClose">Закрыть</button><div id="contentsList"></div></dialog><div id="sim">
 <section id="venue">
 <div class="poster">
 <div class="hero"><div><span>Прогноз явки</span><strong id="guests"></strong></div><div class="side"><span id="gapname"></span><strong id="gap"></strong></div></div>
@@ -23,9 +24,9 @@
 <div class="presets"><button id="plan">План 2027</button><button id="last">Явка как в 2026</button></div>
 <div id="ranges"></div>
 <p id="advice" aria-live="polite"></p>
-<button class="next" data-page="1">Собрать бюджет <span>↗</span></button>
+<button class="next" data-page="forecast">Сравнить прогнозы <span>↗</span></button>
 </div></section>
-<section hidden id="finance">
+<section id="finance">
 <div class="poster">
 <span id="balanceLabel"></span><strong id="balance"></strong>
 <svg id="money" viewBox="0 0 340 104" role="img" aria-label="Сравнение расходов и финансирования">
@@ -40,18 +41,20 @@
 <label for="scenario">Вариант сметы</label><select id="scenario"><option value="1">Пессимистичный</option><option value="2">Оптимистичный</option><option value="0">Базовый</option></select>
 <p id="scope"></p>
 <h3>Какие партнёры участвуют?</h3>
-<p>Отметьте договорённости для расчёта. ИТМО уже одобрил 250 000 ₽ на аренду.</p>
+<p>Отметьте договорённости для расчёта. Вклад ИТМО в аренду составляет 250 000 ₽. Выбранные партнёры служат примером.</p>
 <div id="partners"></div>
-<button class="next" data-page="2">Проверить риски <span>↗</span></button></div>
+<button class="next" data-page="costs">Сравнить сметы <span>↗</span></button></div>
 </section>
-<section hidden id="risks">
-<div class="poster"><span>Сигналы в вашем сценарии</span><strong id="alerts"></strong><div id="summary"></div></div>
+<section id="risks">
+<div class="poster"><span>Риски для проверки</span><strong id="alerts"></strong><div id="summary"></div></div>
 <div class="controls"><h2>Что делать команде?</h2><p>Откройте риск, чтобы увидеть срок проверки, действия и ответственного.</p><div id="list"></div>
-<button class="next" data-page="0">Изменить параметры зала <span>↗</span></button></div>
+<button class="next" data-page="result">Сравнить решения <span>↗</span></button></div>
 </section>
+</div><div id="study" hidden></div>
+<dialog id="gallery"><button id="closePic">Закрыть</button><img alt="Макеты ITMO BC" id="large"></dialog>
 <details class="about"><summary>Как устроен расчёт</summary>
 <p>Учебная модель по курсовой работе «Ребрендинг и реструктуризация ITMO Business Community». На Arena 2026 зарегистрировались 1 500 человек, пришли больше 900. Для сравнения берём округлённые 60 %. Цель 2027 года составляет минимум 1 500 участников при 4 000 регистраций.</p>
 <p>Умножаем регистрации на долю пришедших и округляем до человека. Места на схеме показаны пропорционально. Вместимость задаёте вы, площадка пока не выбрана. Схема условная.</p>
 <p>Сметы фиксированы для плана на 1 500 гостей. Другой масштаб потребует пересчёта статей. Партнёрские вклады в модели считаем по номиналу, включая товары и услуги. Они не всегда заменяют деньги на аренду. Вариант без внешней аренды исключает целевые средства ИТМО.</p>
-<p>Отметки партнёров и проверка рисков моделируют ваши решения. О фактическом заключении договоров они не говорят. Данные остаются на устройстве до перезагрузки.</p></details>
+<p>Отметки партнёров и проверка рисков моделируют ваши решения. О фактическом заключении договоров они не говорят. Параметры остаются на устройстве до перезагрузки. Ссылку на расчёт можно создать в разделе «Итог».</p></details>
 </main><script src="data.js"></script><script src="app.js"></script></body></html>
